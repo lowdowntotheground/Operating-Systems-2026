@@ -5,4 +5,4 @@ addExpense
 else 
 echo "Invalid command."
 echo "Usage: bash expense_tracker.sh add"
-fi
+figt=
