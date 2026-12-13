@@ -1,3 +1,4 @@
+# Trey O'Donnell
 
 addExpense(){
 
@@ -5,7 +6,7 @@ read -p "Enter an expense name: " expenseName
 
 read -p "Enter expense price: " expensePrice
 
-if [[ $expensePrice =~ [0-9]+([.][0-9]{1,2})? ]] && (( $(echo "$expensePrice > 0" | bc -l) )); then
+if [[ $expensePrice =~ ^[0-9]+([.][0-9]{1,2})?$ ]] && (( $(echo "$expensePrice > 0" | bc -l) )); then
 # =~ means "does text match the following?"
 # ^ means "starts of input"
 # [0-9] means "any digit from 0-9" duh
@@ -25,3 +26,26 @@ fi
 
 }
 
+deleteExpense(){
+	echo ""
+	echo "==== YOUR EXPENSES ===="
+
+	if [[ ! -s Expenses.txt ]]; then
+	echo "No expenses yet, go spend some money! - Trey"
+	return
+fi
+
+nl -w2 -s". " Expenses.txt
+
+read -p "Enter the expense number to delete: " number
+
+if [[ ! "$number" =~ ^[0-9]+$ ]] || (( number < 1 )) || (( number > $(wc -l < Expenses.txt) )); then
+echo "Invalid expense number."
+return
+
+fi
+
+sed -i "${number}d" Expenses.txt
+
+echo "Expense deleted successfully!"
+}
